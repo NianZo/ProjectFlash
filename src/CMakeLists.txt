@@ -22,6 +22,8 @@ target_sources(gdextension_shared
         gdexample.cpp
         gdexample.h
         TestObject.cpp
+        BaseEnemy.cpp
+        BaseEnemy.h
 )
 
 target_link_libraries(gdextension_shared PUBLIC godot-cpp-wrapper)

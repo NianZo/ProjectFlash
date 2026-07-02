@@ -6,6 +6,7 @@
 
 #include "gdexample.h"
 #include "TestObject.h"
+#include "BaseEnemy.h"
 
 #include <gdextension_interface.h>
 #include <godot_cpp/core/defs.hpp>
@@ -20,6 +21,7 @@ void initialize_example_module(ModuleInitializationLevel p_level) {
 
     GDREGISTER_RUNTIME_CLASS(GDExample);
     GDREGISTER_RUNTIME_CLASS(TestObject);
+    GDREGISTER_RUNTIME_CLASS(BaseEnemy);
 }
 
 void uninitialize_example_module(ModuleInitializationLevel p_level) {
