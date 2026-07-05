@@ -8,6 +8,7 @@
 #include "godot_cpp/classes/control.hpp"
 #include "godot_cpp/classes/sprite2d.hpp"
 #include "godot_cpp/classes/timer.hpp"
+#include "godot_cpp/classes/input_event.hpp"
 
 namespace godot {
 
@@ -32,7 +33,7 @@ namespace godot {
 
         void _process(double delta) override;
 
-        void _gui_input(InputEvent event);
+        void _gui_input(const Ref<InputEvent>& event) override;
         void hit(int damage);
         void respawn();
     };

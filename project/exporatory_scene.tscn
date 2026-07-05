@@ -98,3 +98,10 @@ material = SubResource("ShaderMaterial_vr4lh")
 position = Vector2(1077, 12)
 scale = Vector2(1.078125, 0.078125)
 texture = ExtResource("1_3agob")
+
+[node name="BaseEnemy" type="BaseEnemy" parent="." unique_id=824492890]
+layout_mode = 0
+offset_left = 182.0
+offset_top = 261.0
+offset_right = 222.0
+offset_bottom = 301.0

@@ -1,6 +1,7 @@
 #include <iostream>
 #include "../src/gdexample.h"
 #include "../src/TestObject.h"
+#include "../src/BaseEnemy.h"
 
 #include <gtest/gtest.h>
 
@@ -50,4 +51,16 @@ TEST_F(GodotFixture, SignalTest) {
     ASSERT_EQ(test->get_counter(), 1);
 
     memdelete(example);
+}
+
+TEST_F(GodotFixture, BaseEnemyDamage) {
+    godot::MainLoop* main_loop = godot::Engine::get_singleton()->get_main_loop();
+    godot::SceneTree* tree = godot::Object::cast_to<godot::SceneTree>(main_loop);
+    godot::Window* root = tree->get_root();
+    godot::Node* current_scene = tree->get_current_scene();
+
+    godot::BaseEnemy* baseEnemy = current_scene->get_node<godot::BaseEnemy>("BaseEnemy");
+    ASSERT_TRUE(baseEnemy->getAlive());
+    baseEnemy->hit(100);
+    ASSERT_FALSE(baseEnemy->getAlive());
 }

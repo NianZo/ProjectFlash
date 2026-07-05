@@ -5,12 +5,15 @@
 #include "BaseEnemy.h"
 #include "godot_cpp/classes/input_event.hpp"
 #include "godot_cpp/classes/input_event_mouse_button.hpp"
+#include "godot_cpp/classes/resource_loader.hpp"
 
 using namespace godot;
 
 void BaseEnemy::_bind_methods() {
     //ClassDB::bind_method(D_METHOD("get_amplitude"), &GDExample::get_amplitude);
     //ClassDB::bind_method(D_METHOD("set_amplitude", "p_amplitude"), &GDExample::set_amplitude);
+    ClassDB::bind_method(D_METHOD("hit"), &BaseEnemy::hit);
+    ClassDB::bind_method(D_METHOD("respawn"), &BaseEnemy::respawn);
 
     //ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "amplitude"), "set_amplitude", "get_amplitude");
 
@@ -20,6 +23,7 @@ void BaseEnemy::_bind_methods() {
     //ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "speed", PROPERTY_HINT_RANGE, "0,20,0.01"), "set_speed", "get_speed");
 
     //ADD_SIGNAL(MethodInfo("position_changed", PropertyInfo(Variant::OBJECT, "node"), PropertyInfo(Variant::FLOAT, "speed")));
+    ADD_SIGNAL(MethodInfo("clicked", PropertyInfo(Variant::OBJECT, "node")));
 }
 
 BaseEnemy::BaseEnemy()
@@ -30,7 +34,8 @@ BaseEnemy::BaseEnemy()
     respawnTimer->connect("timeout", godot::Callable(this, "respawn"));
 
     sprite = memnew(Sprite2D);
-    sprite->set_texture(Texture2D::create("icon.svg"));
+    Ref<Texture2D> spriteResource = ResourceLoader::get_singleton()->load("icon.svg", "Texture2D");
+    sprite->set_texture(spriteResource);
 }
 
 BaseEnemy::~BaseEnemy()
@@ -43,9 +48,9 @@ void BaseEnemy::_process(double delta) {
     sprite->set_visible(alive);
 }
 
-void BaseEnemy::_gui_input(godot::InputEvent event) {
-    godot::InputEventMouseButton* mouseButtonEvent = dynamic_cast<godot::InputEventMouseButton*>(&event);
-    if (mouseButtonEvent && mouseButtonEvent->get_button_index() == MOUSE_BUTTON_LEFT && mouseButtonEvent->is_pressed()) {
+void BaseEnemy::_gui_input(const Ref<godot::InputEvent>& event) {
+    Ref<godot::InputEventMouseButton> mouseButtonEvent = event;
+    if (mouseButtonEvent.is_valid() && mouseButtonEvent->get_button_index() == MOUSE_BUTTON_LEFT && mouseButtonEvent->is_pressed()) {
         emit_signal("clicked", this);
     }
 }

@@ -5,6 +5,7 @@ func onEnemyClicked(enemy: Control):
 
 func _ready():
 	$Enemy.clicked.connect(onEnemyClicked)
+	#$BaseEnemy.clicked.connect(onEnemyClicked)
 	self.gui_input.connect(onMapClicked)
 	$AttackButton1.pressed.connect(onAttackButton1Pressed)
 	
