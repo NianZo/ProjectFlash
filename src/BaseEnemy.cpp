@@ -29,19 +29,23 @@ void BaseEnemy::_bind_methods() {
 BaseEnemy::BaseEnemy()
 {
     respawnTimer = memnew(Timer);
+    add_child(respawnTimer);
     respawnTimer->set_wait_time(10.0);
     respawnTimer->set_one_shot(true);
     respawnTimer->connect("timeout", godot::Callable(this, "respawn"));
 
     sprite = memnew(Sprite2D);
+
     Ref<Texture2D> spriteResource = ResourceLoader::get_singleton()->load("icon.svg", "Texture2D");
     sprite->set_texture(spriteResource);
+    add_child(sprite);
 }
 
 BaseEnemy::~BaseEnemy()
 {
-    memdelete(respawnTimer);
-    memdelete(sprite);
+    //memdelete(respawnTimer);
+    //remove_child(sprite);
+    //memdelete(sprite);
 }
 
 void BaseEnemy::_process(double delta) {
