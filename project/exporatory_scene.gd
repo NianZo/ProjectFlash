@@ -5,6 +5,7 @@ func onEnemyClicked(enemy: Control):
 
 func _ready():
 	$Enemy.clicked.connect(onEnemyClicked)
+	$BaseEnemy.clicked.connect(onEnemyClicked)
 	#$BaseEnemy.clicked.connect(onEnemyClicked)
 	self.gui_input.connect(onMapClicked)
 	$AttackButton1.pressed.connect(onAttackButton1Pressed)
@@ -17,7 +18,8 @@ func _ready():
 
 func _process(delta: float):
 	$PlayerHealthBar.set_instance_shader_parameter("progress", $Player.health * 1.0 / $Player.MAX_HEALTH)
-	$EnemyHealthBar.set_instance_shader_parameter("progress", $Enemy.health * 1.0 / $Enemy.MAX_HEALTH)
+	if $Player.activeEnemy:
+		$EnemyHealthBar.set_instance_shader_parameter("progress", $Player.activeEnemy.health * 1.0 / $Enemy.MAX_HEALTH)
 
 func onMapClicked():
 	$Player.move(get_global_mouse_position())

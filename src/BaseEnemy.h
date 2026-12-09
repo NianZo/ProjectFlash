@@ -36,6 +36,15 @@ namespace godot {
         void _gui_input(const Ref<InputEvent>& event) override;
         void hit(int damage);
         void respawn();
+
+        void setSprite(Sprite2D* sprite);
+        Sprite2D* getSprite();
+
+        void setHealth(int health);
+        int getHealth();
+
+        void setAlive(bool alive);
+        bool getAlive();
     };
 }
 
