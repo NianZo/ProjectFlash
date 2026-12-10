@@ -1,0 +1,13 @@
+GDExtension nodes in Godot editor:
+ - child nodes aren't showing in the scene there
+  - sprite->set_owner(EditorInterface::get_singleton()->get_edited_scene_root()) doesn't work and causes game to crash on load
+  - https://forum.godotengine.org/t/child-node-not-showing-in-scene-tree/92391/3
+   - I actually think this is talking about having the gdextension node itself show up in the scene tree, not children of it
+  - sprite->set_owner(get_tree()->get_edited_scene_root()); doesn't work and causes godot EDITOR to crash
+  - going to try making a prefab scene instead of trying to dynamically build a composite class in GDExtension
+   - just from looking through exporatory_scene.tscn, it looks like this is the solution
+   - I will need to figure out a flow for creating the prefab
+   - Unfortunately, having a prefab with a GDExtension in the scene tree is crashing godot....
+   - Okay, it looks like at construction time child nodes aren't populated (makes sense I guess, children are probably added to it after its constructed...)
+    - Probably need to get references to child nodes from the _ready function instead
+    - Also need to have a plan for how to handle ensuring that child node pointers are populated because I don't want to check those EVERYWHERE
