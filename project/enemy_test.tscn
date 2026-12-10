@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dshj308b5jpqq"]
+
+[ext_resource type="Texture2D" uid="uid://brolkhewq7acx" path="res://icon.svg" id="2_c6iok"]
+
+[node name="Enemy" type="BaseEnemy" unique_id=1532734853]
+offset_left = 747.0
+offset_top = 227.0
+offset_right = 878.0
+offset_bottom = 357.0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=330021135]
+position = Vector2(64, 65)
+texture = ExtResource("2_c6iok")
+
+[node name="RespawnTimer" type="Timer" parent="." unique_id=684459879]

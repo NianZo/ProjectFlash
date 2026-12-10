@@ -26,9 +26,9 @@ void BaseEnemy::_bind_methods() {
     ClassDB::bind_method(D_METHOD("getHealth"), &BaseEnemy::getHealth);
     ADD_PROPERTY(PropertyInfo(Variant::INT, "health", PROPERTY_HINT_RANGE, "0,100,1"), "setHealth", "getHealth");
 
-    ClassDB::bind_method(D_METHOD("setSprite", "sprite"), &BaseEnemy::setSprite);
-    ClassDB::bind_method(D_METHOD("getSprite"), &BaseEnemy::getSprite);
-    ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "sprite", PROPERTY_HINT_RESOURCE_TYPE, "Sprite2D"), "setSprite", "getSprite");
+    //ClassDB::bind_method(D_METHOD("setSprite", "sprite"), &BaseEnemy::setSprite);
+    //ClassDB::bind_method(D_METHOD("getSprite"), &BaseEnemy::getSprite);
+    //ADD_PROPERTY(PropertyInfo(Variant::OBJECT, "sprite", PROPERTY_HINT_RESOURCE_TYPE, "Sprite2D"), "setSprite", "getSprite");
 
     //ADD_SIGNAL(MethodInfo("position_changed", PropertyInfo(Variant::OBJECT, "node"), PropertyInfo(Variant::FLOAT, "speed")));
     ADD_SIGNAL(MethodInfo("clicked", PropertyInfo(Variant::OBJECT, "node")));
@@ -37,19 +37,21 @@ void BaseEnemy::_bind_methods() {
 BaseEnemy::BaseEnemy()
 {
     //this->set_owner(get_tree()->get_current_scene());
-    respawnTimer = memnew(Timer);
-    add_child(respawnTimer);
-    respawnTimer->set_wait_time(10.0);
-    respawnTimer->set_one_shot(true);
-    respawnTimer->connect("timeout", godot::Callable(this, "respawn"));
+    //respawnTimer = memnew(Timer);
+    //add_child(respawnTimer);
+    respawnTimer = dynamic_cast<Timer*>(find_child("respawnTimer"));
+    //respawnTimer->set_wait_time(10.0);
+    //respawnTimer->set_one_shot(true);
+    //respawnTimer->connect("timeout", godot::Callable(this, "respawn"));
 
     set_mouse_filter(Control::MOUSE_FILTER_STOP);
 
-    sprite = memnew(Sprite2D);
+    //sprite = memnew(Sprite2D);
+    sprite = dynamic_cast<Sprite2D*>(find_child("sprite"));
 
-    Ref<Texture2D> spriteResource = ResourceLoader::get_singleton()->load("icon.svg", "Texture2D");
-    sprite->set_texture(spriteResource);
-    add_child(sprite);
+    //Ref<Texture2D> spriteResource = ResourceLoader::get_singleton()->load("icon.svg", "Texture2D");
+    //sprite->set_texture(spriteResource);
+    //add_child(sprite);
     //sprite->set_owner(get_tree()->get_edited_scene_root());
     //sprite->set_owner(EditorInterface::get_singleton()->get_edited_scene_root());
     //godot::MainLoop* main_loop = godot::Engine::get_singleton()->get_main_loop();
@@ -64,7 +66,9 @@ BaseEnemy::~BaseEnemy()
 }
 
 void BaseEnemy::_process(double delta) {
-    sprite->set_visible(alive);
+    //if (sprite) {
+    //    sprite->set_visible(alive);
+    //}
 }
 
 void BaseEnemy::_gui_input(const Ref<godot::InputEvent>& event) {
@@ -98,7 +102,7 @@ void BaseEnemy::setSprite(Sprite2D* sprite) {
 }
 
 Sprite2D* BaseEnemy::getSprite() {
-    return sprite;
+    //return sprite;
 }
 
 void BaseEnemy::setHealth(int in_health) {
