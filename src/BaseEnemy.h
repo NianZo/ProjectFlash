@@ -31,14 +31,12 @@ namespace godot {
         BaseEnemy();
         ~BaseEnemy();
 
+        void _ready() override;
         void _process(double delta) override;
 
         void _gui_input(const Ref<InputEvent>& event) override;
         void hit(int damage);
         void respawn();
-
-        void setSprite(Sprite2D* sprite);
-        Sprite2D* getSprite();
 
         void setHealth(int health);
         int getHealth();

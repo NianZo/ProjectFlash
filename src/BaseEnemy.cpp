@@ -39,15 +39,12 @@ BaseEnemy::BaseEnemy()
     //this->set_owner(get_tree()->get_current_scene());
     //respawnTimer = memnew(Timer);
     //add_child(respawnTimer);
-    respawnTimer = dynamic_cast<Timer*>(find_child("respawnTimer"));
-    //respawnTimer->set_wait_time(10.0);
-    //respawnTimer->set_one_shot(true);
-    //respawnTimer->connect("timeout", godot::Callable(this, "respawn"));
+
 
     set_mouse_filter(Control::MOUSE_FILTER_STOP);
 
     //sprite = memnew(Sprite2D);
-    sprite = dynamic_cast<Sprite2D*>(find_child("sprite"));
+
 
     //Ref<Texture2D> spriteResource = ResourceLoader::get_singleton()->load("icon.svg", "Texture2D");
     //sprite->set_texture(spriteResource);
@@ -65,10 +62,17 @@ BaseEnemy::~BaseEnemy()
     //memdelete(sprite);
 }
 
+void BaseEnemy::_ready() {
+    respawnTimer = dynamic_cast<Timer*>(find_child("RespawnTimer"));
+    sprite = dynamic_cast<Sprite2D*>(find_child("Sprite"));
+
+    respawnTimer->set_wait_time(10.0);
+    respawnTimer->set_one_shot(true);
+    respawnTimer->connect("timeout", godot::Callable(this, "respawn"));
+}
+
 void BaseEnemy::_process(double delta) {
-    //if (sprite) {
-    //    sprite->set_visible(alive);
-    //}
+    sprite->set_visible(alive);
 }
 
 void BaseEnemy::_gui_input(const Ref<godot::InputEvent>& event) {
@@ -94,15 +98,6 @@ void BaseEnemy::respawn() {
     alive = true;
     health = MAX_HEALTH;
     this->set_mouse_filter(Control::MOUSE_FILTER_STOP);
-}
-
-void BaseEnemy::setSprite(Sprite2D* sprite) {
-    //this->sprite = sprite;
-    // Do nothing for now. I don't know how the lifetime of sprites from the editor are handled
-}
-
-Sprite2D* BaseEnemy::getSprite() {
-    //return sprite;
 }
 
 void BaseEnemy::setHealth(int in_health) {
