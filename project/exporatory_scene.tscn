@@ -5,6 +5,7 @@
 [ext_resource type="Shader" uid="uid://cjf50qu1bvu2r" path="res://progress_bar.gdshader" id="2_6v0uh"]
 [ext_resource type="Script" uid="uid://5m2l2kmilowm" path="res://player.gd" id="2_vr4lh"]
 [ext_resource type="Script" uid="uid://iq00grairmoa" path="res://enemy.gd" id="5_a6xks"]
+[ext_resource type="PackedScene" uid="uid://dshj308b5jpqq" path="res://enemy_test.tscn" id="6_gwngo"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vr4lh"]
 shader = ExtResource("2_6v0uh")
@@ -99,9 +100,9 @@ position = Vector2(1077, 12)
 scale = Vector2(1.078125, 0.078125)
 texture = ExtResource("1_3agob")
 
-[node name="BaseEnemy" type="BaseEnemy" parent="." unique_id=824492890]
+[node name="BaseEnemy" parent="." unique_id=1532734853 instance=ExtResource("6_gwngo")]
 layout_mode = 0
-offset_left = 132.0
-offset_top = 205.0
-offset_right = 172.0
-offset_bottom = 245.0
+offset_left = 804.0
+offset_top = 437.0
+offset_right = 935.0
+offset_bottom = 567.0
